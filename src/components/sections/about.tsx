@@ -3,7 +3,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { CheckCircle2, Shield, Users, Target, Zap } from "lucide-react";
+import { Shield, Users, Target, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const values = [
