@@ -1,51 +1,29 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 200 27% 94%;
-    --foreground: 200 50% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 200 50% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 50% 10%;
-    --primary: 200 75% 31%;
-    --primary-foreground: 200 10% 98%;
-    --secondary: 169 56% 55%;
-    --secondary-foreground: 200 75% 10%;
-    --muted: 200 20% 88%;
-    --muted-foreground: 200 20% 40%;
-    --accent: 169 56% 55%;
-    --accent-foreground: 200 75% 10%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 12 92% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 12 92% 50%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 200 20% 85%;
-    --input: 200 20% 85%;
-    --ring: 200 75% 31%;
-    --radius: 0.75rem;
-  }
-  .dark {
-    --background: 200 50% 5%;
-    --foreground: 200 10% 95%;
-    --card: 200 50% 7%;
-    --card-foreground: 200 10% 95%;
-    --popover: 200 50% 7%;
-    --popover-foreground: 200 10% 95%;
-    --primary: 169 56% 55%;
-    --primary-foreground: 200 75% 10%;
-    --secondary: 200 75% 31%;
-    --secondary-foreground: 200 10% 98%;
-    --muted: 200 30% 15%;
-    --muted-foreground: 200 20% 65%;
-    --accent: 169 56% 55%;
-    --accent-foreground: 200 75% 10%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 200 30% 20%;
-    --input: 200 30% 20%;
-    --ring: 169 56% 55%;
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
+    --ring: 12 92% 50%;
+    --radius: 0.5rem;
   }
 }
 
@@ -57,17 +35,30 @@
     @apply bg-background text-foreground font-body;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-bold text-primary;
+    @apply font-headline font-black tracking-tighter uppercase;
   }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-400;
 }
 
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(20px);
-  transition: all 0.6s ease-out;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-on-scroll.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Custom selection color for that cool vibe */
+::selection {
+  @apply bg-primary text-white;
 }

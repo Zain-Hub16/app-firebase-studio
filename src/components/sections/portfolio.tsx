@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -12,45 +11,45 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 const projects = [
   {
     id: 1,
-    title: "BCA Mobile Redesign",
+    title: "STEALTH BANKING",
     category: "Mobile",
     image: PlaceHolderImages.find(img => img.id === "project-1")?.imageUrl,
-    description: "Modernisasi antarmuka perbankan seluler untuk 20 juta pengguna."
+    description: "Modernisasi total platform finansial dengan enkripsi tingkat tinggi."
   },
   {
     id: 2,
-    title: "Tokopedia Dashboard",
+    title: "UNSTOPPABLE COMMERCE",
     category: "Web",
     image: PlaceHolderImages.find(img => img.id === "project-2")?.imageUrl,
-    description: "Sistem manajemen inventori cerdas untuk pelapak UMKM."
+    description: "Ekosistem jual beli tanpa hambatan dengan skalabilitas ekstrem."
   },
   {
     id: 3,
-    title: "Brand Identity: Neotech",
+    title: "NEOTECH REBORN",
     category: "Design",
     image: PlaceHolderImages.find(img => img.id === "project-3")?.imageUrl,
-    description: "Pengembangan identitas visual untuk startup bio-teknologi."
+    description: "Visual identity yang mendefinisikan ulang standar estetika industri."
   },
   {
     id: 4,
-    title: "Smart City App",
+    title: "URBAN GUARDIAN",
     category: "Mobile",
     image: "https://picsum.photos/seed/dadakan_m1/800/600",
-    description: "Platform pemantauan lalu lintas dan fasilitas publik real-time."
+    description: "Monitoring infrastruktur kota dengan presisi real-time."
   },
   {
     id: 5,
-    title: "E-Learning Pro",
+    title: "CYBER ACADEMY",
     category: "Web",
     image: "https://picsum.photos/seed/dadakan_m2/800/600",
-    description: "Sistem manajemen pembelajaran untuk institusi pendidikan tinggi."
+    description: "Platform edukasi masa depan dengan pengalaman imersif."
   },
   {
     id: 6,
-    title: "Fintech Landing Page",
+    title: "ALPHA STRATEGY",
     category: "Design",
     image: "https://picsum.photos/seed/dadakan_m3/800/600",
-    description: "Optimasi konversi landing page untuk produk investasi digital."
+    description: "High-conversion architecture untuk pemimpin pasar."
   }
 ];
 
@@ -64,23 +63,25 @@ export function Portfolio() {
     : projects.filter(p => p.category === activeCategory);
 
   return (
-    <section id="portfolio" className="py-24">
+    <section id="portfolio" className="py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-20">
           <div className="space-y-4 max-w-2xl">
-            <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Portfolio</h2>
-            <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Karya Unggulan Dadakan Squad</h3>
-            <p className="text-muted-foreground text-lg">
-              Eksplorasi hasil kolaborasi kami dengan berbagai mitra industri untuk menciptakan dampak digital.
+            <h2 className="text-primary font-black uppercase tracking-[0.3em] text-sm italic">Hall of Fame</h2>
+            <h3 className="text-5xl md:text-7xl font-black text-white italic tracking-tighter">Mission Results</h3>
+            <p className="text-muted-foreground text-lg font-medium">
+              Bukti nyata dari setiap keberhasilan yang kami kerjakan dengan integritas tinggi.
             </p>
           </div>
           
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-3 glass p-2 rounded-2xl border-white/10">
             {categories.map((cat) => (
               <Button
                 key={cat}
-                variant={activeCategory === cat ? "default" : "outline"}
-                className="rounded-full px-6"
+                variant={activeCategory === cat ? "default" : "ghost"}
+                className={`rounded-xl px-8 font-black uppercase italic tracking-wider transition-all ${
+                  activeCategory === cat ? "bg-primary" : "text-muted-foreground hover:text-white"
+                }`}
                 onClick={() => setActiveCategory(cat)}
               >
                 {cat}
@@ -93,33 +94,35 @@ export function Portfolio() {
           {filteredProjects.map((project) => (
             <div 
               key={project.id} 
-              className="group relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 animate-in fade-in zoom-in"
+              className="group relative bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-500"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-video overflow-hidden">
                 <Image
                   src={project.image || "https://picsum.photos/seed/dadakan1/800/600"}
                   alt={project.title}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  data-ai-hint="project showcase"
+                  className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
                 />
-                <div className="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                   <Button size="icon" variant="secondary" className="rounded-full">
-                     <Plus className="h-5 w-5" />
+                <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-6">
+                   <Button size="icon" variant="secondary" className="rounded-full bg-white text-black hover:bg-black hover:text-white h-14 w-14">
+                     <Plus className="h-6 w-6" />
                    </Button>
-                   <Button size="icon" variant="secondary" className="rounded-full">
-                     <ExternalLink className="h-5 w-5" />
+                   <Button size="icon" variant="secondary" className="rounded-full bg-white text-black hover:bg-black hover:text-white h-14 w-14">
+                     <ExternalLink className="h-6 w-6" />
                    </Button>
                 </div>
               </div>
-              <div className="p-8 space-y-3">
-                <Badge variant="secondary" className="bg-accent/10 text-primary border-none font-bold">
-                  {project.category}
-                </Badge>
-                <h4 className="text-2xl font-bold text-primary group-hover:text-accent transition-colors">
+              <div className="p-10 space-y-4">
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-primary/20 text-primary border-none font-black italic rounded-none px-3 uppercase text-[10px]">
+                    {project.category}
+                  </Badge>
+                  <span className="text-[10px] text-muted-foreground font-black">PROJECT 00{project.id}</span>
+                </div>
+                <h4 className="text-3xl font-black text-white italic tracking-tighter group-hover:text-primary transition-colors uppercase">
                   {project.title}
                 </h4>
-                <p className="text-muted-foreground text-sm line-clamp-2">
+                <p className="text-muted-foreground text-sm font-medium leading-relaxed">
                   {project.description}
                 </p>
               </div>
@@ -127,9 +130,9 @@ export function Portfolio() {
           ))}
         </div>
         
-        <div className="mt-16 text-center">
-          <Button asChild size="lg" variant="outline" className="rounded-full px-12 border-primary text-primary hover:bg-primary hover:text-white transition-all">
-            <Link href="#contact">Mulai Proyek Bersama Kami</Link>
+        <div className="mt-20 text-center">
+          <Button asChild size="lg" className="rounded-none px-16 h-16 bg-white text-black hover:bg-primary hover:text-white transition-all font-black skew-x-[-12deg]">
+            <Link href="#contact" className="skew-x-[12deg]">ENLIST NOW</Link>
           </Button>
         </div>
       </div>
