@@ -3,6 +3,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -22,22 +23,22 @@ export function Hero() {
             Membangun <span className="text-accent">Visi Digital</span> Anda Menjadi Kenyataan
           </h1>
           <p className="text-lg text-muted-foreground max-w-lg">
-            Kami adalah mitra kreatif dalam transformasi digital. Menghasilkan solusi inovatif 
+            Dadakan Squad adalah mitra kreatif dalam transformasi digital. Menghasilkan solusi inovatif 
             melalui desain berorientasi pengguna dan teknologi mutakhir.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="rounded-full text-base px-8 h-12 shadow-lg hover:shadow-primary/20">
-              Lihat Portfolio <ChevronRight className="ml-2 h-4 w-4" />
+            <Button asChild size="lg" className="rounded-full text-base px-8 h-12 shadow-lg hover:shadow-primary/20">
+              <Link href="#portfolio">Lihat Portfolio <ChevronRight className="ml-2 h-4 w-4" /></Link>
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full text-base px-8 h-12 bg-white/50 backdrop-blur-sm">
-              Layanan Kami
+            <Button asChild size="lg" variant="outline" className="rounded-full text-base px-8 h-12 bg-white/50 backdrop-blur-sm">
+              <Link href="#services">Layanan Kami</Link>
             </Button>
           </div>
           <div className="flex items-center gap-6 pt-4 text-muted-foreground">
             <div className="flex -space-x-3">
               {[1, 2, 3].map(i => (
-                <div key={i} className="h-10 w-10 rounded-full border-2 border-background overflow-hidden">
-                   <Image src={`https://picsum.photos/seed/${i+10}/100/100`} width={40} height={40} alt="Client" />
+                <div key={i} className="h-10 w-10 rounded-full border-2 border-background overflow-hidden relative">
+                   <Image src={`https://picsum.photos/seed/${i+10}/100/100`} fill alt="Client" className="object-cover" />
                 </div>
               ))}
               <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center text-xs font-bold text-white border-2 border-background">
@@ -63,7 +64,7 @@ export function Hero() {
           <div className="absolute -top-6 -right-6 h-32 w-32 bg-accent/30 rounded-full blur-3xl" />
           <div className="absolute -bottom-10 -left-10 h-48 w-48 bg-primary/20 rounded-full blur-3xl" />
           
-          <div className="absolute top-1/2 -left-8 -translate-y-1/2 bg-white p-6 rounded-2xl shadow-xl hidden lg:block border border-border animate-bounce-slow">
+          <div className="absolute top-1/2 -left-8 -translate-y-1/2 bg-white p-6 rounded-2xl shadow-xl hidden lg:block border border-border">
              <div className="flex items-center gap-4">
                 <div className="bg-accent/10 p-3 rounded-full">
                    <ArrowRight className="h-6 w-6 text-accent" />

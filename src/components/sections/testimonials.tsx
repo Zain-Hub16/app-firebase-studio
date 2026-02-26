@@ -10,7 +10,7 @@ const testimonials = [
   {
     name: "Budi Santoso",
     role: "CEO TechInvest",
-    content: "Karya Digital berhasil mengubah visi kami menjadi produk nyata yang luar biasa. Kerjasama yang sangat profesional.",
+    content: "Dadakan Squad berhasil mengubah visi kami menjadi produk nyata yang luar biasa. Kerjasama yang sangat profesional.",
     avatar: "https://picsum.photos/seed/face1/100/100"
   },
   {
@@ -22,7 +22,7 @@ const testimonials = [
   {
     name: "David Wijaya",
     role: "Founder EduSmart",
-    content: "Tim pengembangnya sangat responsif dan ahli di bidangnya. Sistem e-learning kami berjalan tanpa hambatan.",
+    content: "Tim Dadakan Squad sangat responsif dan ahli di bidangnya. Sistem e-learning kami berjalan tanpa hambatan.",
     avatar: "https://picsum.photos/seed/face3/100/100"
   }
 ];
@@ -33,7 +33,7 @@ export function Testimonials() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="text-center space-y-4 mb-16 max-w-3xl mx-auto">
           <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Testimoni</h2>
-          <h3 className="text-4xl md:text-5xl font-headline font-bold text-white">Apa Kata Klien Kami</h3>
+          <h3 className="text-4xl md:text-5xl font-headline font-bold text-white">Apa Kata Klien Dadakan Squad</h3>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -43,8 +43,8 @@ export function Testimonials() {
                 <Quote className="absolute top-6 left-6 h-8 w-8 text-accent/50" />
                 <p className="text-lg italic leading-relaxed relative z-10">"{t.content}"</p>
                 <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-full overflow-hidden border-2 border-accent">
-                    <Image src={t.avatar} width={48} height={48} alt={t.name} />
+                  <div className="h-12 w-12 rounded-full overflow-hidden border-2 border-accent relative">
+                    <Image src={t.avatar} fill alt={t.name} className="object-cover" />
                   </div>
                   <div>
                     <p className="font-bold">{t.name}</p>

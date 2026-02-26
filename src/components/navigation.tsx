@@ -40,7 +40,7 @@ export function Navigation() {
             <Rocket className="h-6 w-6 text-white" />
           </div>
           <span className="text-2xl font-headline font-bold text-primary">
-            Karya<span className="text-accent">Digital</span>
+            Dadakan<span className="text-accent">Squad</span>
           </span>
         </Link>
 

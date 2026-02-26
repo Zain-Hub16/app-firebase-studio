@@ -39,7 +39,7 @@ export function About() {
           <div className="relative">
             <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl z-10">
               <Image
-                src="https://picsum.photos/seed/karya_team/800/1000"
+                src="https://picsum.photos/seed/dadakan_team/800/1000"
                 alt="Our Team Workspace"
                 fill
                 className="object-cover"
@@ -59,7 +59,7 @@ export function About() {
               <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Tentang Kami</h2>
               <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Misi Kami: Mendorong Batas Kreativitas</h3>
               <p className="text-muted-foreground text-lg">
-                Karya Digital didirikan dengan visi untuk menyederhanakan kompleksitas teknologi bagi bisnis. Kami percaya bahwa setiap ide hebat layak mendapatkan eksekusi digital yang sempurna.
+                Dadakan Squad didirikan dengan visi untuk menyederhanakan kompleksitas teknologi bagi bisnis. Kami percaya bahwa setiap ide hebat layak mendapatkan eksekusi digital yang sempurna.
               </p>
             </div>
 
@@ -77,13 +77,12 @@ export function About() {
               <div className="flex flex-wrap gap-8">
                 {team.map((member, i) => (
                   <div key={i} className="flex flex-col items-center text-center space-y-2 group">
-                    <div className="h-20 w-20 rounded-2xl overflow-hidden shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <div className="h-20 w-20 rounded-2xl overflow-hidden shadow-md group-hover:scale-110 transition-transform duration-300 relative">
                       <Image 
                         src={member.image || `https://picsum.photos/seed/${i+5}/200/200`} 
-                        width={80} 
-                        height={80} 
+                        fill
                         alt={member.name}
-                        className="object-cover h-full w-full" 
+                        className="object-cover" 
                       />
                     </div>
                     <div>

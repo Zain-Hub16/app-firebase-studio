@@ -1,10 +1,11 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Karya Digital | Digital Creative Agency Indonesia',
-  description: 'Karya Digital adalah agency kreatif digital terkemuka yang menyediakan layanan Web, Mobile App, dan UI/UX Design inovatif di Indonesia.',
+  title: 'Dadakan Squad | Digital Creative Agency Indonesia',
+  description: 'Dadakan Squad adalah agency kreatif digital terkemuka yang menyediakan layanan Web, Mobile App, dan UI/UX Design inovatif di Indonesia.',
 };
 
 export default function RootLayout({
@@ -13,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -21,6 +22,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased selection:bg-accent selection:text-white">
         {children}
+        <Toaster />
       </body>
     </html>
   );

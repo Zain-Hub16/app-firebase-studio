@@ -57,7 +57,7 @@ export function Services() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center space-y-4 mb-16 max-w-3xl mx-auto">
           <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Layanan Kami</h2>
-          <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Solusi Digital Komprehensif</h3>
+          <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Solusi Digital Dadakan Squad</h3>
           <p className="text-muted-foreground text-lg">
             Kami menyediakan berbagai layanan teknologi untuk membantu bisnis Anda tumbuh dan bersaing di era digital yang dinamis.
           </p>

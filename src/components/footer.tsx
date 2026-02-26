@@ -1,11 +1,31 @@
 
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Rocket, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react";
+import { Rocket, Facebook, Twitter, Instagram, Linkedin, Heart, Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export function Footer() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      toast({
+        title: "Berhasil Berlangganan!",
+        description: "Terima kasih telah bergabung dengan newsletter Dadakan Squad.",
+      });
+      setEmail("");
+    }, 1500);
+  };
+
   return (
     <footer className="bg-white pt-24 pb-12 border-t">
       <div className="container mx-auto px-4 md:px-6">
@@ -16,11 +36,11 @@ export function Footer() {
                 <Rocket className="h-6 w-6 text-white" />
               </div>
               <span className="text-2xl font-headline font-bold text-primary">
-                Karya<span className="text-accent">Digital</span>
+                Dadakan<span className="text-accent">Squad</span>
               </span>
             </Link>
             <p className="text-muted-foreground leading-relaxed">
-              Partner terpercaya Anda dalam membangun identitas dan solusi digital inovatif sejak 2014. Memberdayakan bisnis melalui teknologi.
+              Partner terpercaya Anda dalam membangun identitas dan solusi digital inovatif. Memberdayakan bisnis melalui teknologi.
             </p>
             <div className="flex gap-4">
               <Link href="#" className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
@@ -41,10 +61,16 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-primary mb-6 text-lg">Tautan Cepat</h4>
             <ul className="space-y-4">
-              {['Beranda', 'Layanan Kami', 'Project Portfolio', 'Tim Kami', 'Hubungi Kami'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-muted-foreground hover:text-accent transition-colors">
-                    {item}
+              {[
+                { name: 'Beranda', href: '#' },
+                { name: 'Layanan Kami', href: '#services' },
+                { name: 'Project Portfolio', href: '#portfolio' },
+                { name: 'Tentang Kami', href: '#about' },
+                { name: 'Hubungi Kami', href: '#contact' }
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-muted-foreground hover:text-accent transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -56,7 +82,7 @@ export function Footer() {
             <ul className="space-y-4">
               {['Web Development', 'Mobile Apps', 'Branding Design', 'UI/UX Research', 'Digital Strategy'].map((item) => (
                 <li key={item}>
-                  <Link href="#" className="text-muted-foreground hover:text-accent transition-colors">
+                  <Link href="#services" className="text-muted-foreground hover:text-accent transition-colors">
                     {item}
                   </Link>
                 </li>
@@ -67,27 +93,34 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-primary mb-6 text-lg">Berlangganan Newsletter</h4>
             <p className="text-muted-foreground mb-6 text-sm">Dapatkan update terbaru mengenai tren teknologi dan insight bisnis.</p>
-            <div className="relative">
+            <form onSubmit={handleSubscribe} className="relative">
               <input 
                 type="email" 
                 placeholder="Alamat Email" 
-                className="w-full bg-background border-none rounded-xl h-12 px-4 focus:ring-2 focus:ring-accent outline-none"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full bg-background border rounded-xl h-12 px-4 focus:ring-2 focus:ring-accent outline-none"
               />
-              <button className="absolute right-2 top-2 h-8 px-4 bg-primary text-white rounded-lg text-xs font-bold hover:bg-accent transition-all">
-                Gabung
+              <button 
+                type="submit"
+                disabled={loading}
+                className="absolute right-2 top-2 h-8 px-4 bg-primary text-white rounded-lg text-xs font-bold hover:bg-accent transition-all flex items-center justify-center min-w-[70px]"
+              >
+                {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Gabung"}
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
         <div className="pt-12 border-t flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-muted-foreground">
-          <p>© 2024 Karya Digital Indonesia. Semua Hak Dilindungi.</p>
+          <p>© 2024 Dadakan Squad Indonesia. Semua Hak Dilindungi.</p>
           <div className="flex items-center gap-1">
             Made with <Heart className="h-4 w-4 text-red-500 fill-red-500" /> in Jakarta
           </div>
           <div className="flex gap-8">
-            <Link href="#" className="hover:text-primary">Privacy Policy</Link>
-            <Link href="#" className="hover:text-primary">Terms of Service</Link>
+            <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

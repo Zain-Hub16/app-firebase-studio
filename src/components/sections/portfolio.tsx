@@ -3,6 +3,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Plus } from "lucide-react";
@@ -34,21 +35,21 @@ const projects = [
     id: 4,
     title: "Smart City App",
     category: "Mobile",
-    image: "https://picsum.photos/seed/karya_m1/800/600",
+    image: "https://picsum.photos/seed/dadakan_m1/800/600",
     description: "Platform pemantauan lalu lintas dan fasilitas publik real-time."
   },
   {
     id: 5,
     title: "E-Learning Pro",
     category: "Web",
-    image: "https://picsum.photos/seed/karya_m2/800/600",
+    image: "https://picsum.photos/seed/dadakan_m2/800/600",
     description: "Sistem manajemen pembelajaran untuk institusi pendidikan tinggi."
   },
   {
     id: 6,
     title: "Fintech Landing Page",
     category: "Design",
-    image: "https://picsum.photos/seed/karya_m3/800/600",
+    image: "https://picsum.photos/seed/dadakan_m3/800/600",
     description: "Optimasi konversi landing page untuk produk investasi digital."
   }
 ];
@@ -68,7 +69,7 @@ export function Portfolio() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="space-y-4 max-w-2xl">
             <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Portfolio</h2>
-            <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Karya Unggulan Kami</h3>
+            <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Karya Unggulan Dadakan Squad</h3>
             <p className="text-muted-foreground text-lg">
               Eksplorasi hasil kolaborasi kami dengan berbagai mitra industri untuk menciptakan dampak digital.
             </p>
@@ -96,7 +97,7 @@ export function Portfolio() {
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src={project.image || "https://picsum.photos/seed/karya1/800/600"}
+                  src={project.image || "https://picsum.photos/seed/dadakan1/800/600"}
                   alt={project.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -127,8 +128,8 @@ export function Portfolio() {
         </div>
         
         <div className="mt-16 text-center">
-          <Button size="lg" variant="outline" className="rounded-full px-12 border-primary text-primary hover:bg-primary hover:text-white transition-all">
-            Lihat Semua Proyek
+          <Button asChild size="lg" variant="outline" className="rounded-full px-12 border-primary text-primary hover:bg-primary hover:text-white transition-all">
+            <Link href="#contact">Mulai Proyek Bersama Kami</Link>
           </Button>
         </div>
       </div>
