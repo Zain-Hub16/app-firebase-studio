@@ -3,92 +3,85 @@
 
 import React from "react";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { CheckCircle2, Shield, Users, Target, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const values = [
-  "Inovasi Tanpa Batas",
-  "Kualitas Terbaik",
-  "Transparansi Penuh",
-  "Fokus Pada Klien"
-];
-
-const team = [
-  {
-    name: "Ahmad Fauzi",
-    role: "CEO & Founder",
-    image: PlaceHolderImages.find(img => img.id === "team-1")?.imageUrl
-  },
-  {
-    name: "Siska Amelia",
-    role: "Creative Director",
-    image: PlaceHolderImages.find(img => img.id === "team-2")?.imageUrl
-  },
-  {
-    name: "Rendy Pratama",
-    role: "Lead Developer",
-    image: PlaceHolderImages.find(img => img.id === "team-3")?.imageUrl
-  }
+  { title: "UNSTOPPABLE INNOVATION", icon: Zap },
+  { title: "ELITE QUALITY", icon: Shield },
+  { title: "TOTAL TRANSPARENCY", icon: Users },
+  { title: "MISSION FOCUSED", icon: Target }
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-24 bg-white overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="about" className="py-24 bg-black overflow-hidden relative">
+      {/* Decorative Background Text */}
+      <div className="absolute top-0 right-0 text-[20vw] font-black text-white/[0.02] leading-none select-none italic pointer-events-none uppercase">
+        Intel
+      </div>
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative">
-            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl z-10">
+          <div className="relative group">
+            {/* The Highlight Image: Dadakan Squad Team */}
+            <div className="relative aspect-[3/4] rounded-none overflow-hidden border-2 border-white/10 skew-x-[-2deg] transition-all duration-700 group-hover:skew-x-0 group-hover:border-primary/50">
               <Image
-                src="https://picsum.photos/seed/dadakan_team/800/1000"
-                alt="Our Team Workspace"
+                src="https://storage.googleapis.com/fetch-api-74673.appspot.com/a9768a41-8f5b-4328-9719-74e2a149f13e.png"
+                alt="Dadakan Squad Team"
                 fill
-                className="object-cover"
-                data-ai-hint="team workshop"
+                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                priority
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
             </div>
-            <div className="absolute -bottom-8 -right-8 bg-accent p-10 rounded-[2rem] shadow-xl text-white z-20 max-w-[280px]">
-              <p className="text-4xl font-bold mb-2">10+</p>
-              <p className="text-sm font-medium opacity-90 uppercase tracking-widest">Tahun Pengalaman Industri</p>
+            
+            {/* Experience Badge */}
+            <div className="absolute -bottom-6 -right-6 bg-primary p-8 md:p-12 skew-x-[-12deg] shadow-[10px_10px_0px_0px_rgba(255,255,255,0.1)] z-20">
+              <div className="skew-x-[12deg] text-center">
+                <p className="text-5xl md:text-7xl font-black text-white italic leading-none">10+</p>
+                <p className="text-[10px] font-black text-white/80 uppercase tracking-[0.2em] mt-2">Years of Chaos Control</p>
+              </div>
             </div>
-            {/* Background pattern */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-accent/20 rounded-full -z-10" />
+            
+            {/* Decorative Frame */}
+            <div className="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-primary z-0" />
           </div>
 
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-accent font-bold uppercase tracking-widest text-sm">Tentang Kami</h2>
-              <h3 className="text-4xl md:text-5xl font-headline font-bold text-primary">Misi Kami: Mendorong Batas Kreativitas</h3>
-              <p className="text-muted-foreground text-lg">
-                Dadakan Squad didirikan dengan visi untuk menyederhanakan kompleksitas teknologi bagi bisnis. Kami percaya bahwa setiap ide hebat layak mendapatkan eksekusi digital yang sempurna.
+          <div className="space-y-10">
+            <div className="space-y-6">
+              <Badge className="bg-primary/20 text-primary font-black px-4 py-1 rounded-none italic uppercase tracking-widest border-none">
+                Classified: Mission Origin
+              </Badge>
+              <h3 className="text-5xl md:text-7xl font-black text-white italic tracking-tighter uppercase leading-[0.9]">
+                Who are <br />
+                <span className="text-primary">The Squad?</span>
+              </h3>
+              <p className="text-muted-foreground text-xl font-medium leading-relaxed max-w-xl">
+                Dadakan Squad bukan sekadar tim IT. Kami adalah unit taktis yang dibangun untuk menghancurkan kompleksitas digital. Kami percaya setiap ide liar butuh eksekusi yang brutal dan presisi.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-6">
               {values.map((value, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
-                  <span className="font-bold text-primary">{value}</span>
+                <div key={i} className="flex items-center gap-4 bg-white/[0.03] p-4 border-l-4 border-primary italic group hover:bg-white/[0.06] transition-all">
+                  <value.icon className="h-6 w-6 text-primary group-hover:scale-125 transition-transform" />
+                  <span className="font-black text-white text-sm tracking-tighter">{value.title}</span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-8 border-t">
-              <h4 className="text-xl font-bold text-primary mb-6">Pimpinan Kami</h4>
-              <div className="flex flex-wrap gap-8">
-                {team.map((member, i) => (
-                  <div key={i} className="flex flex-col items-center text-center space-y-2 group">
-                    <div className="h-20 w-20 rounded-2xl overflow-hidden shadow-md group-hover:scale-110 transition-transform duration-300 relative">
-                      <Image 
-                        src={member.image || `https://picsum.photos/seed/${i+5}/200/200`} 
-                        fill
-                        alt={member.name}
-                        className="object-cover" 
-                      />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-primary">{member.name}</p>
-                      <p className="text-xs text-muted-foreground">{member.role}</p>
-                    </div>
+            <div className="pt-10 border-t border-white/10">
+              <p className="text-xs font-black uppercase tracking-[0.4em] text-muted-foreground mb-6 italic">Current Commanding Officers</p>
+              <div className="flex flex-wrap gap-12">
+                {[
+                  { name: "Ahmad Fauzi", role: "Elite Commander" },
+                  { name: "Siska Amelia", role: "Visionary Strategist" },
+                  { name: "Rendy Pratama", role: "Tech Mercenary" }
+                ].map((member, i) => (
+                  <div key={i} className="space-y-1">
+                    <p className="text-lg font-black text-white italic uppercase tracking-tighter">{member.name}</p>
+                    <p className="text-[10px] text-primary font-black uppercase tracking-widest">{member.role}</p>
                   </div>
                 ))}
               </div>
